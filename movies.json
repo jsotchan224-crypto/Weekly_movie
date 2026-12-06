@@ -1,0 +1,16 @@
+{
+  "movies": [
+    {
+      "title": "範例:這裡會是片名",
+      "category": "範例",
+      "year": 2024,
+      "watchedOn": "2026-12-06",
+      "note": "這是一筆範例。在這裡寫劇情、印象深刻的畫面,或是和誰一起看。\n把這一筆改成真正的電影,或整段刪掉。",
+      "links": [
+        { "label": "範例連結", "url": "https://example.com" }
+      ],
+      "photos": [],
+      "example": true
+    }
+  ]
+}

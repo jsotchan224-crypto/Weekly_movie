@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>電影同好會</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<style>
+:root {
+  --bg: #F1F2F4;
+  --surface: #FFFFFF;
+  --surface-2: #E6E8EC;
+  --ink: #15171C;
+  --ink-2: #5A606B;
+  --line: #D5D8DE;
+  --accent: #C8341F;
+  --accent-ink: #FFFFFF;
+  --font-display: "Bricolage Grotesque", "Noto Sans TC", system-ui, sans-serif;
+  --font-body: "Noto Sans TC", system-ui, -apple-system, "PingFang TC", "Microsoft JhengHei", sans-serif;
+  --poster-w: 92px;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0E1013; --surface: #171A1F; --surface-2: #21252C; --ink: #ECEEF1; --ink-2: #9AA1AD;
+    --line: #2B3038; --accent: #FF6B55; --accent-ink: #1A0A07; color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+html { background: var(--bg); }
+body {
+  margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.65;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 28px 64px;
+}
+img { max-width: 100%; }
+[hidden] { display: none !important; }
+.wrap { max-width: 920px; margin: 0 auto; min-width: 0; }
+header.top { padding-bottom: 20px; border-bottom: 2px solid var(--ink); }
+h1 { font-family: var(--font-display); font-weight: 800; font-size: clamp(2rem, 7vw, 3.2rem); line-height: 1.05; margin: 0; letter-spacing: -0.01em; text-wrap: balance; }
+.sub { margin: 8px 0 0; color: var(--ink-2); font-size: 0.95rem; }
+.count { font-variant-numeric: tabular-nums; font-size: 0.85rem; color: var(--ink-2); letter-spacing: 0.04em; margin-top: 6px; }
+button, input, select { font: inherit; color: inherit; }
+.btn { border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 8px; padding: 3px 10px; cursor: pointer; min-height: 32px; font-size: 0.85rem; }
+.btn:hover { border-color: var(--ink-2); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.status { font-size: 0.9rem; color: var(--ink-2); }
+
+.toolbar { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+.toolbar input, .toolbar select { flex: 1 1 220px; min-width: 0; max-width: 100%; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; min-height: 40px; }
+.toolbar select { cursor: pointer; }
+
+.week { margin-top: 40px; }
+.weekhead { display: flex; align-items: baseline; gap: 12px; margin-bottom: 14px; }
+.weekhead h2 { font-family: var(--font-display); font-weight: 800; font-size: 1.5rem; margin: 0; white-space: nowrap; }
+.weekhead .range { font-size: 0.85rem; color: var(--ink-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.weekhead .rule { flex: 1; height: 1px; background: var(--line); min-width: 12px; }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 400px), 1fr)); gap: 14px; }
+.card { display: grid; grid-template-columns: var(--poster-w) minmax(0, 1fr); gap: 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px; min-width: 0; scroll-margin: 16px; }
+.card.flash { outline: 3px solid var(--accent); outline-offset: 2px; }
+@media (min-width: 640px) { :root { --poster-w: 112px; } }
+.poster { width: 100%; aspect-ratio: 2 / 3; border-radius: 6px; background: var(--surface-2); overflow: hidden; display: grid; place-items: center; padding: 0; border: 0; }
+button.poster { cursor: zoom-in; }
+.poster img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.poster .ph { font-family: var(--font-display); font-weight: 800; font-size: 2rem; color: var(--ink-2); padding: 6px; text-align: center; line-height: 1.1; overflow: hidden; }
+.body { min-width: 0; }
+.body h3 { font-family: var(--font-display); font-size: 1.15rem; line-height: 1.3; margin: 0; overflow-wrap: anywhere; text-wrap: balance; }
+.meta { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; margin-top: 2px; font-size: 0.85rem; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.tag { border: 1px solid var(--line); border-radius: 4px; padding: 0 6px; font-size: 0.75rem; }
+.tag.cat { border-color: var(--accent); color: var(--accent); }
+.note { margin: 8px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; max-width: 60ch; }
+.thumbs { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.thumbs button { width: 56px; height: 56px; padding: 0; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; background: var(--surface-2); cursor: zoom-in; }
+.thumbs img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.links { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.links a { font-size: 0.85rem; text-decoration: none; color: var(--ink); border: 1px solid var(--line); background: var(--bg); border-radius: 999px; padding: 2px 11px; overflow-wrap: anywhere; }
+.links a:hover { border-color: var(--accent); color: var(--accent); }
+.empty { margin-top: 48px; padding: 32px 20px; border: 1px dashed var(--line); border-radius: 12px; text-align: center; color: var(--ink-2); }
+.empty strong { display: block; color: var(--ink); font-family: var(--font-display); font-size: 1.15rem; margin-bottom: 4px; }
+
+.lightbox { position: fixed; inset: 0; z-index: 50; background: rgba(8, 9, 11, 0.92); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+  padding: calc(16px + env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) calc(16px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); }
+.lightbox img { max-width: 100%; max-height: calc(100% - 96px); object-fit: contain; border-radius: 6px; }
+.lb-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: center; color: #ECEEF1; font-size: 0.9rem; }
+.lb-bar .btn { background: #21252C; color: #ECEEF1; border-color: #3A4049; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <h1>電影同好會</h1>
+    <p class="sub">每週三早上電影團體</p>
+    <div class="count" id="count" aria-live="polite"></div>
+  </header>
+
+  <div class="toolbar" id="toolbar" hidden>
+    <input id="search" type="search" aria-label="搜尋電影" placeholder="搜尋片名、心得、分類" autocomplete="off">
+    <select id="jump" aria-label="跳到某部電影"></select>
+    <select id="catFilter" aria-label="依分類篩選"></select>
+  </div>
+
+  <p class="status" id="loading" role="status">載入中…</p>
+  <main id="list"></main>
+</div>
+
+<div class="lightbox" id="lb" hidden role="dialog" aria-modal="true" aria-label="照片檢視">
+  <img id="lbImg" alt="">
+  <div class="lb-bar">
+    <button class="btn" id="lbPrev" type="button">‹ 上一張</button>
+    <span id="lbCap"></span>
+    <button class="btn" id="lbNext" type="button">下一張 ›</button>
+    <button class="btn" id="lbClose" type="button">關閉</button>
+  </div>
+</div>
+
+<script>
+(function () {
+  var state = { movies: [], filter: '', q: '' };
+  var lb = { paths: [], i: 0, title: '' };
+  var $ = function (id) { return document.getElementById(id); };
+  var okPath = function (s) { return typeof s === 'string' && /^photos\/[^\/\\?#]+$/.test(s); };
+  var src = function (p) { return encodeURI(p); };
+
+  function h(tag, attrs) {
+    var e = document.createElement(tag);
+    attrs = attrs || {};
+    Object.keys(attrs).forEach(function (k) {
+      var v = attrs[k];
+      if (v == null || v === false) return;
+      if (k === 'class') e.className = v;
+      else if (k === 'text') e.textContent = v;
+      else if (k.indexOf('on') === 0) e.addEventListener(k.slice(2), v);
+      else e.setAttribute(k, v === true ? '' : v);
+    });
+    for (var i = 2; i < arguments.length; i++) {
+      var kids = [].concat(arguments[i]);
+      for (var j = 0; j < kids.length; j++) {
+        var c = kids[j];
+        if (c == null || c === false) continue;
+        e.append(c.nodeType ? c : document.createTextNode(String(c)));
+      }
+    }
+    return e;
+  }
+
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function weekInfo(s) {
+    var p = (s || '1970-01-01').split('-').map(Number);
+    var dt = new Date(Date.UTC(p[0], p[1] - 1, p[2]));
+    var day = (dt.getUTCDay() + 6) % 7;
+    var mon = new Date(dt); mon.setUTCDate(dt.getUTCDate() - day);
+    var sun = new Date(mon); sun.setUTCDate(mon.getUTCDate() + 6);
+    var th = new Date(mon); th.setUTCDate(mon.getUTCDate() + 3);
+    var y = th.getUTCFullYear();
+    var jan1 = new Date(Date.UTC(y, 0, 1));
+    var wk = Math.floor((th - jan1) / 86400000 / 7) + 1;
+    var f = function (d) { return (d.getUTCMonth() + 1) + '/' + pad(d.getUTCDate()); };
+    return { key: y + '-' + pad(wk), year: y, week: wk, range: f(mon) + ' – ' + f(sun) };
+  }
+  function hostOf(u) { try { return new URL(u).hostname.replace(/^www\./, ''); } catch (e) { return u; } }
+  function photosOf(m) { return Array.isArray(m.photos) ? m.photos.filter(okPath) : []; }
+
+  /* lightbox */
+  function showLb() {
+    $('lbImg').src = src(lb.paths[lb.i]);
+    $('lbImg').alt = lb.title + ' 照片 ' + (lb.i + 1);
+    $('lbCap').textContent = lb.title + '  ' + (lb.i + 1) + ' / ' + lb.paths.length;
+    $('lbPrev').hidden = $('lbNext').hidden = lb.paths.length < 2;
+  }
+  function openLb(paths, i, title) { lb = { paths: paths, i: i, title: title || '' }; showLb(); $('lb').hidden = false; $('lbClose').focus(); }
+  function closeLb() { $('lb').hidden = true; $('lbImg').removeAttribute('src'); }
+  function stepLb(d) { if (lb.paths.length < 2) return; lb.i = (lb.i + d + lb.paths.length) % lb.paths.length; showLb(); }
+  $('lbClose').addEventListener('click', closeLb);
+  $('lbPrev').addEventListener('click', function () { stepLb(-1); });
+  $('lbNext').addEventListener('click', function () { stepLb(1); });
+  $('lb').addEventListener('click', function (e) { if (e.target === $('lb')) closeLb(); });
+  document.addEventListener('keydown', function (e) {
+    if ($('lb').hidden) return;
+    if (e.key === 'Escape') closeLb();
+    else if (e.key === 'ArrowLeft') stepLb(-1);
+    else if (e.key === 'ArrowRight') stepLb(1);
+  });
+
+  /* rendering */
+  function posterEl(m, ps) {
+    var ph = function () { return h('div', { class: 'ph', text: (m.title || '?').slice(0, 4) }); };
+    if (!ps.length) return h('div', { class: 'poster' }, ph());
+    var img = h('img', { src: src(ps[0]), alt: (m.title || '') + ' 封面', loading: 'lazy' });
+    var b = h('button', { class: 'poster', type: 'button', 'aria-label': '放大看 ' + (m.title || '') + ' 的照片', onclick: function () { openLb(ps, 0, m.title); } }, img);
+    img.addEventListener('error', function () { b.textContent = ''; b.append(ph()); });
+    return b;
+  }
+
+  function cardEl(m) {
+    var ps = photosOf(m);
+    var meta = h('div', { class: 'meta' });
+    if (m.category) meta.append(h('span', { class: 'tag cat', text: m.category }));
+    if (m.year) meta.append(h('span', { text: String(m.year) }));
+    if (m.watchedOn) meta.append(h('span', { text: '看於 ' + m.watchedOn }));
+    if (m.example) meta.append(h('span', { class: 'tag', text: '範例' }));
+    var body = h('div', { class: 'body' }, h('h3', { text: m.title || '(未命名)' }), meta);
+    if (m.note) body.append(h('p', { class: 'note', text: m.note }));
+    if (ps.length > 1) {
+      body.append(h('div', { class: 'thumbs' }, ps.slice(1).map(function (p, k) {
+        return h('button', { type: 'button', 'aria-label': '看第 ' + (k + 2) + ' 張照片', onclick: function () { openLb(ps, k + 1, m.title); } },
+          h('img', { src: src(p), alt: '', loading: 'lazy' }));
+      })));
+    }
+    var links = (m.links || []).filter(function (l) { return l && typeof l.url === 'string' && l.url.indexOf('https://') === 0; });
+    if (links.length) {
+      body.append(h('div', { class: 'links' }, links.map(function (l) {
+        return h('a', { href: l.url, target: '_blank', rel: 'noopener noreferrer', text: (l.label || hostOf(l.url)) + ' ↗' });
+      })));
+    }
+    return h('article', { class: 'card', id: 'm-' + m._i }, posterEl(m, ps), body);
+  }
+
+  function sortMovies(arr) {
+    return arr.slice().sort(function (a, b) {
+      var da = a.watchedOn || '', dbb = b.watchedOn || '';
+      if (da !== dbb) return da < dbb ? 1 : -1;
+      return a._i - b._i;
+    });
+  }
+  function categories() {
+    var seen = {}, out = [];
+    state.movies.forEach(function (m) { var c = (m.category || '').trim(); if (c && !seen[c]) { seen[c] = 1; out.push(c); } });
+    return out.sort();
+  }
+  function matches(m) {
+    var c = (m.category || '').trim();
+    if (state.filter && (state.filter === '__none' ? c : c !== state.filter)) return false;
+    var q = state.q.trim().toLowerCase();
+    if (!q) return true;
+    var hay = [m.title, m.category, m.note, m.year, m.watchedOn, (m.links || []).map(function (l) { return l && l.label; }).join(' ')].join(' ').toLowerCase();
+    return q.split(/\s+/).every(function (t) { return hay.indexOf(t) >= 0; });
+  }
+
+  function renderToolbar(all) {
+    $('toolbar').hidden = !all.length;
+    var jump = $('jump');
+    jump.textContent = '';
+    jump.append(h('option', { value: '', text: '跳到某部電影…' }));
+    var last = null, grp = null;
+    all.forEach(function (m) {
+      var w = weekInfo(m.watchedOn);
+      if (!grp || last !== w.key) { grp = h('optgroup', { label: w.year + ' 第 ' + w.week + ' 週 · ' + w.range }); jump.append(grp); last = w.key; }
+      grp.append(h('option', { value: String(m._i), text: m.title || '(未命名)' }));
+    });
+    var cf = $('catFilter');
+    cf.textContent = '';
+    cf.append(h('option', { value: '', text: '全部分類' }));
+    var cats = categories();
+    cats.forEach(function (c) { cf.append(h('option', { value: c, text: c })); });
+    if (cats.length && state.movies.some(function (m) { return !(m.category || '').trim(); })) cf.append(h('option', { value: '__none', text: '未分類' }));
+    var ok = false;
+    [].forEach.call(cf.options, function (o) { if (o.value === state.filter) ok = true; });
+    if (!ok) state.filter = '';
+    cf.value = state.filter;
+  }
+
+  function render() {
+    var list = $('list');
+    list.textContent = '';
+    var all = sortMovies(state.movies);
+    renderToolbar(all);
+    var ms = all.filter(matches);
+    $('count').textContent = '';
+    if (!ms.length) {
+      list.append(h('div', { class: 'empty' },
+        h('strong', { text: all.length ? '沒有符合的電影' : '還沒有電影紀錄' }),
+        all.length ? '換個關鍵字或分類試試。' : '之後會記下每週看的電影。'));
+      return;
+    }
+    var groups = [], idx = {};
+    ms.forEach(function (m) {
+      var w = weekInfo(m.watchedOn);
+      if (!(w.key in idx)) { idx[w.key] = groups.length; groups.push({ w: w, items: [] }); }
+      groups[idx[w.key]].items.push(m);
+    });
+    $('count').textContent = ms.length + ' 部電影 · ' + groups.length + ' 週';
+    groups.forEach(function (g) {
+      list.append(h('section', { class: 'week' },
+        h('div', { class: 'weekhead' },
+          h('h2', { text: g.w.year + ' 第 ' + g.w.week + ' 週' }),
+          h('span', { class: 'range', text: g.w.range }),
+          h('span', { class: 'rule' })),
+        h('div', { class: 'cards' }, g.items.map(cardEl))));
+    });
+  }
+
+  function jumpTo(i) {
+    var m = state.movies.filter(function (x) { return String(x._i) === i; })[0];
+    if (!m) return;
+    if (!matches(m)) { state.filter = ''; state.q = ''; $('search').value = ''; render(); }
+    var el = document.getElementById('m-' + i);
+    if (!el) return;
+    var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    el.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'center' });
+    el.classList.add('flash');
+    setTimeout(function () { el.classList.remove('flash'); }, 1800);
+  }
+  $('jump').addEventListener('change', function (e) { var v = e.target.value; e.target.value = ''; if (v) jumpTo(v); });
+  $('catFilter').addEventListener('change', function (e) { state.filter = e.target.value; render(); });
+  $('search').addEventListener('input', function (e) { state.q = e.target.value; render(); });
+
+  fetch('movies.json', { cache: 'no-cache' })
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function (d) {
+      state.movies = (d.movies || []).map(function (m, i) { m._i = i; return m; });
+      $('loading').hidden = true;
+      render();
+    })
+    .catch(function () {
+      $('loading').textContent = '讀不到 movies.json。如果是直接用滑鼠點開檔案,請改用 GitHub Pages 網址或本機伺服器開啟。';
+    });
+})();
+</script>
+</body>
+</html>
